@@ -9,14 +9,10 @@ class Solution:
                 continue
             elif ch.isdigit():
                 num = num*10 + int(ch)
-            elif ch == '+':
+            elif ch in '+-':
                 ans += sign * num
-                sign = 1
                 num = 0
-            elif ch == '-':
-                ans += sign * num
-                sign = -1
-                num = 0
+                sign = -1 if ch=='-' else 1
             elif ch == '(':
                 ans += sign*num
                 stack.append(ans)          # outer result
