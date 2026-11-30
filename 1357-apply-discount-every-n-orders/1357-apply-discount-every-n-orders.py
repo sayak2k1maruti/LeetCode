@@ -11,8 +11,6 @@ class Cashier:
     
     def is_discount(self):
         return not self.memo_num % self.dis_freq
-    
-
 
     def getBill(self, product: list[int], amount: list[int]) -> float:
         self.new_memo()
