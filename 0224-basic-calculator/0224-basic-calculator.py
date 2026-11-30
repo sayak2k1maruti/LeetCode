@@ -14,11 +14,9 @@ class Solution:
                 num = 0
                 sign = -1 if ch=='-' else 1
             elif ch == '(':
-                ans += sign*num
                 stack.append(ans)          # outer result
                 stack.append(sign)         # sign in front of '('
                 ans= 0
-                num = 0
                 sign = 1
             elif ch == ')':
                 ans += sign * num
