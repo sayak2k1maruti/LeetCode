@@ -5,7 +5,9 @@ class Solution:
         num = 0
         stack = []
         for ch in s:
-            if ch.isdigit():
+            if ch == ' ':
+                continue
+            elif ch.isdigit():
                 num = num*10 + int(ch)
             elif ch in '+-':
                 ans += sign * num
