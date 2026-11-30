@@ -14,14 +14,15 @@ class Solution:
                 num = 0
                 sign = -1 if ch=='-' else 1
             elif ch == '(':
-                stack.append(ans)          # outer result
-                stack.append(sign)         # sign in front of '('
+                stack.append(ans)          
+                stack.append(sign)         
                 ans= 0
                 sign = 1
+                num = 0
             elif ch == ')':
                 ans += sign * num
-                ans *= stack.pop()         # apply outer sign
-                ans += stack.pop()         # add outer result back
+                ans *= stack.pop()         
+                ans += stack.pop()         
                 num = 0
 
         ans += num*sign
