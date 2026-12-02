@@ -1,8 +1,7 @@
-from collections import defaultdict
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
         n = len(pairs)
-        graph = defaultdict(list)
+        graph = [[] for _ in range(len(s))]
         for i,j in pairs:
             graph[i].append(j)
             graph[j].append(i)
