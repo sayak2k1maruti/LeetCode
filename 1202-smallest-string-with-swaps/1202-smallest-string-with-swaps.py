@@ -1,6 +1,5 @@
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
-        n = len(pairs)
         graph = [[] for _ in range(len(s))]
         for i,j in pairs:
             graph[i].append(j)
@@ -9,13 +8,15 @@ class Solution:
         visited = set()
 
         def dfs(parent,indices:list,char_list:list):
-            if parent in visited:
-                return
-            visited.add(parent)
-            indices.append(parent)
-            char_list.append(s[parent])
-            for child in graph[parent]:
-                dfs(child,indices,char_list)
+            stack = [parent]
+            while stack:
+                curr = stack.pop()
+                if curr not in visited:
+                    visited.add(curr)
+                    indices.append(curr)
+                    char_list.append(s[curr])
+                    for child in graph[curr]:
+                        stack.append(child)
         
         ans = [None]*len(s)
 
