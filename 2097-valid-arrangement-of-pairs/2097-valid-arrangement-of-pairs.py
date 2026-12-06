@@ -18,13 +18,13 @@ class Solution:
                 break
 
         path = []
-        stack = [start]
-        while stack:
-            node = stack[-1]
-            if graph[node]:                  
-                stack.append(graph[node].pop())
-            else:                            
-                path.append(stack.pop())
 
+        def dfs(a):
+            while graph[a]:
+                b = graph[a].pop()
+                dfs(b)
+                path.append([a,b])
+        dfs(start)
         path.reverse()
-        return [[path[i], path[i + 1]] for i in range(len(path) - 1)]
+        return path
+ 
