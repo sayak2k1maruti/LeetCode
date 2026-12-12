@@ -3,7 +3,7 @@ import math
 N = 10**5
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
-        top_two = heapq.nlargest(2, map(abs, nums))
-        if 0 in top_two:
+        a,b = heapq.nlargest(2, map(abs, nums))
+        if not a or not b:
             return 0
-        return math.prod(top_two) * N
+        return a*b*N
