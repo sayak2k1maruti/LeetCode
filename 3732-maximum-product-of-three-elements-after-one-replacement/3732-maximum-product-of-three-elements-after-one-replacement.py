@@ -1,5 +1,4 @@
 import heapq
-import math
 N = 10**5
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
