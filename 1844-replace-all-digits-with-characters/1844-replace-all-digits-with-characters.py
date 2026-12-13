@@ -1,7 +1,7 @@
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        arr = [int(c) if c.isnumeric() else ord(c) for c in s]
+        arr = list(s)
         for i in range(1,len(arr),2):
-            arr[i] = arr[i] + arr[i-1]
-        return ''.join(map(chr,arr))
+            arr[i] = chr(ord(arr[i-1]) + int(arr[i]))
+        return ''.join(arr)
         
