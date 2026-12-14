@@ -11,12 +11,7 @@ class Solution:
             elif not grid[x][y]:
                 return 0
             x = x+1 if not is_rev else x-1
-            dp[key] = 1 + min(
-                check(x,y-1,is_rev),
-                check(x,y,is_rev),
-                check(x,y+1,is_rev)
-            )
-            #dp[key] = 1 + min(check(x+1 if not is_rev else x-1,i,is_rev) for i in range(y-1,y+2))
+            dp[key] = 1 + min(check(x,i,is_rev) for i in range(y-1,y+2))
             return dp[key]
         ans = 0
         for i in range(m):
