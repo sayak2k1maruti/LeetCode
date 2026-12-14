@@ -17,6 +17,4 @@ class Solution:
             for j in range(n):
                 if grid[i][j]:
                     ans +=  check(i,j,False) - 1 +  check(i,j,True) - 1
-
-                
         return ans
