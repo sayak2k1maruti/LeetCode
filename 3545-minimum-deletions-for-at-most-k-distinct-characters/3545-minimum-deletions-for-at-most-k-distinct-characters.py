@@ -1,5 +1,3 @@
-from collections import Counter
-import heapq
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
         count_map = Counter(s)
