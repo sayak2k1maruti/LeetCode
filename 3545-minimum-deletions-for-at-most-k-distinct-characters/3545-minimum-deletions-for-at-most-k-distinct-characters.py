@@ -1,8 +1,6 @@
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
-        counts = [0]*26
-        a = ord('a')
+        count_map = defaultdict(int)
         for c in s:
-            counts[ord(c)-a]+=1
-        counts=sorted([i for i in counts if i],reverse=True)
-        return sum(counts[k:])
+            count_map[c]+=1
+        return sum(sorted(count_map.values(),reverse=True)[k:])
