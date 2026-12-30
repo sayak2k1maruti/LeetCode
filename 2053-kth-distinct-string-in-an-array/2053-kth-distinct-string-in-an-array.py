@@ -4,7 +4,7 @@ class Solution:
         for a in arr:
             if counter[a] == 1:
                 k-=1
-                if k==0:
-                    return a
+            if k==0:
+                return a
         return ""
         
