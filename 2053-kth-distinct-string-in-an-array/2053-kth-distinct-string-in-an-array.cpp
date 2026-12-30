@@ -1,16 +1,16 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        map<string,int> strMap;
-
-        for (auto str : arr) strMap[str] ++;
-
-        int indx = 0;
-        for (auto str : arr){
-            if (strMap[str] == 1)
-                indx++;
-            if(indx==k) return str;
+        map<string,int> freq;
+        for(auto str : arr) freq[str]++;
+        for(auto str: arr){
+            if(freq[str] == 1){
+                if(--k == 0){
+                    return str;
+                }
+            }
         }
         return "";
+
     }
 };
