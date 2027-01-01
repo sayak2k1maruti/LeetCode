@@ -4,7 +4,7 @@
 class Solution:
     def firstBadVersion(self, n: int) -> int:
         start,end = 1,n
-        while start!=end:
+        while start < end:
             mid = (start + end) // 2
             if isBadVersion(mid):
                 end = mid
