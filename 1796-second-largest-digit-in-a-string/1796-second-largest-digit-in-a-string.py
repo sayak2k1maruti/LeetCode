@@ -6,6 +6,6 @@ class Solution:
                 n = int(c)
                 if n>a:
                     a,b = n,a
-                elif a>n>b:
+                elif a>n and n>b:
                     b = n
         return b 
