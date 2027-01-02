@@ -2,7 +2,7 @@ class Solution:
     def secondHighest(self, s: str) -> int:
         a,b=-1,-1
         for c in s:
-            if c.isnumeric():
+            if c.isdecimal():
                 n = int(c)
                 if n>a:
                     a,b = n,a
