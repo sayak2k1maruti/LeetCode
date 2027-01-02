@@ -1,6 +1,6 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        a,b=-float('inf'),-float('inf')
+        a,b=-1,-1
         for c in s:
             if c.isnumeric():
                 n = int(c)
@@ -10,4 +10,4 @@ class Solution:
                     b,a = a,n
                 elif n >b:
                     b = n
-        return b if b!=-float('inf') else -1
+        return b 
